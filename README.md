@@ -4,7 +4,7 @@
 
 **Aim lock and silent aim for the players you choose — Discord IDs, ACEs or groups, set in game.**
 
-![version](https://img.shields.io/badge/version-0.1.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.1.4-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -27,22 +27,35 @@ Aim lock and silent aim for the players you choose (Discord IDs, ACEs, framework
 - 15 languages.
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.16.0
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core (or none, for the standalone parts)
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-aim` folder in your resources.
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-aim` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-aim`. Keep the folder name `bxnde-aim`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-aim
    ```
-3. In game: `/aimconfig` → Access → add the Discord IDs.
+5. **Permissions**: the panel opens for players with the `command` ACE (`bxnde-aim.admin` always). The aim itself is given on the Access page, or with the `bxnde-aim.use` ACE:
+   ```cfg
+   add_ace group.admin bxnde-aim.use allow
+   ```
+6. **Start the server.** No SQL import: the `bxnde_aim_*` tables are created automatically. The console shows `[bxnde-aim] started (v0.1.4)`.
+7. **Set it up in game**:
+   - `/aimconfig` → **Access**: add the Discord IDs, ACEs or groups that may use the aim.
+   - `/aim` toggles it for those players (`/aim silent` for silent aim).
 
-No SQL import is needed, the `bxnde_aim_*` tables are created automatically.
+**Updating**: download the new version, replace the `bxnde-aim` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
